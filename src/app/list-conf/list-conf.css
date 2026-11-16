@@ -1,0 +1,30 @@
+.conf-card {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.conf-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15) !important;
+}
+
+.conf-img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  min-height: 2.6rem;
+}
+
+.card-body ul li {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.badge {
+  font-size: 0.95rem;
+}
