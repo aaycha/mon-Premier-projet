@@ -1,0 +1,45 @@
+/* Bannière bleue */
+.header-container {
+  background: linear-gradient(135deg, #124b8f 0%, #1c64b7 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.app-title {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  color: #e0ecfb;
+  font-size: 0.95rem;
+}
+
+/* Navigation pills */
+.nav-pill-active {
+  background-color: #0d6efd !important;
+  color: #ffffff !important;
+  border-radius: 8px;
+  padding: 0.45rem 1.25rem;
+  font-weight: 500;
+}
+
+.nav-pill-soft {
+  background-color: #e8f0fe !important;
+  color: #0d6efd !important;
+  border-radius: 8px;
+  padding: 0.45rem 1.25rem;
+  font-weight: 500;
+}
+
+.nav-link-custom {
+  color: #212529 !important;
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.nav-link-custom:hover {
+  background-color: #f1f5f9;
+  color: #0d6efd !important;
+}

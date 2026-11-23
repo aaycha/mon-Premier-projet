@@ -1,3 +1,239 @@
-<h1>{{ title }}</h1>
-<button class="btn btn-sm btn-primary" (click)="change()" [hidden]="state">change
-     </button>
+<div class="container my-4">
+
+  <!-- ==================== SECTION 1 : PROFIL UTILISATEUR ==================== -->
+  <div class="card section-card card-border-blue mb-4 shadow-sm">
+    <div class="card-body p-4 d-flex align-items-start">
+      <!-- Icône Profil -->
+      <div class="section-icon-wrapper icon-wrapper-blue me-4">
+        <i class="fa-solid fa-user text-purple fs-4"></i>
+      </div>
+      <!-- Détails Profil -->
+      <div class="flex-grow-1">
+        <h3 class="section-title mb-3">Profil utilisateur</h3>
+        <p class="profile-text mb-2">
+          <strong>Nom :</strong> <span class="ms-1">{{ user.nom }}</span>
+        </p>
+        <p class="profile-text mb-0">
+          <strong>Email :</strong> <span class="ms-1">{{ user.email }}</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 2 : LISTE DES AMIS ==================== -->
+  <div class="card section-card card-border-green mb-4 shadow-sm">
+    <div class="card-body p-4 d-flex align-items-start">
+      <!-- Icône Amis -->
+      <div class="section-icon-wrapper icon-wrapper-green me-4">
+        <i class="fa-solid fa-user-group text-green fs-4"></i>
+      </div>
+      <!-- Contenu Amis -->
+      <div class="flex-grow-1">
+        <h3 class="section-title mb-3">Liste des amis</h3>
+
+        <!-- Démonstration du Two-Way Data Binding (3 inputs liés au même modèle) -->
+        <div class="row g-2 mb-3">
+          <div class="col-12 col-md-4">
+            <input
+              type="text"
+              class="form-control friend-input"
+              [(ngModel)]="user.nom"
+              placeholder="Nom"
+            />
+          </div>
+          <div class="col-12 col-md-4">
+            <input
+              type="text"
+              class="form-control friend-input"
+              [(ngModel)]="user.nom"
+              placeholder="Nom"
+            />
+          </div>
+          <div class="col-12 col-md-4">
+            <input
+              type="text"
+              class="form-control friend-input"
+              [(ngModel)]="user.nom"
+              placeholder="Nom"
+            />
+          </div>
+        </div>
+
+        <!-- Liste des amis avec puces -->
+        <ul class="friends-list mb-0 ps-3">
+          @for (ami of amis; track ami) {
+            <li class="friend-item">{{ ami }}</li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 3 : ZONE DE NOTIFICATIONS ==================== -->
+  <div class="card section-card card-border-orange mb-5 shadow-sm">
+    <div class="card-body p-4 d-flex align-items-start">
+      <!-- Icône Cloche Notification -->
+      <div class="section-icon-wrapper icon-wrapper-orange me-4">
+        <i class="fa-solid fa-bell text-orange fs-4"></i>
+      </div>
+      <!-- Contenu Notifications -->
+      <div class="flex-grow-1">
+        <h3 class="section-title mb-2">Zone de notifications</h3>
+        <p class="mb-3 text-dark">
+          Vous avez <strong>{{ nbNotifications }}</strong> nouvelles notifications.
+        </p>
+        <button
+          type="button"
+          class="btn btn-outline-secondary btn-sm rounded-2 px-3 py-1 mb-2"
+          (click)="toggleNotifications()">
+          {{ showNotifications ? 'Masquer les notifications' : 'Afficher les notifications' }}
+        </button>
+
+        @if (showNotifications) {
+          <div class="mt-3 p-3 bg-light rounded-3 border">
+            <ul class="mb-0 ps-3">
+              @for (notif of notificationsList; track notif) {
+                <li class="py-1 text-muted">{{ notif }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 4 : LISTE DES CONFÉRENCES ==================== -->
+  <div class="conference-wrapper p-4 p-md-5">
+
+    <!-- En-tête de la section avec icône calendrier -->
+    <div class="d-flex align-items-center mb-4">
+      <div class="icon-calendar-wrapper me-3 shadow-sm">
+        <i class="fa-solid fa-calendar-days text-primary fs-3"></i>
+      </div>
+      <div>
+        <h2 class="title-main mb-1">Liste des conférences à venir</h2>
+        <p class="subtitle text-muted mb-0">Cliquez sur une conférence pour afficher ses détails.</p>
+      </div>
+    </div>
+
+    <!-- Champ de recherche (Two-way data binding) -->
+    <div class="mb-4">
+      <div class="input-group search-group shadow-sm">
+        <span class="input-group-text bg-white border-end-0">
+          <i class="fa-solid fa-magnifying-glass text-muted"></i>
+        </span>
+        <input
+          type="text"
+          name="search"
+          class="form-control search-input border-start-0"
+          placeholder="Taper le titre de la conférence"
+          [(ngModel)]="titlesearch"
+        />
+      </div>
+    </div>
+
+    <!-- Message si aucune conférence n'est enregistrée dans la liste -->
+    @if (list.length === 0) {
+      <div class="alert alert-warning text-center my-4 py-4 rounded-4 shadow-sm">
+        <i class="fa-solid fa-triangle-exclamation me-2 fs-5"></i>
+        Aucune conférence n'est enregistrée pour le moment.
+      </div>
+    }
+
+    <!-- Message si aucune conférence ne correspond à la recherche -->
+    @else if (filteredCount === 0) {
+      <div class="alert alert-info text-center my-4 py-4 rounded-4 shadow-sm">
+        <i class="fa-solid fa-circle-info me-2 fs-5"></i>
+        Aucune conférence ne correspond à votre recherche "<strong>{{ titlesearch }}</strong>".
+      </div>
+    }
+
+    <!-- Grille des cartes des conférences -->
+    <div class="row g-4">
+      @for (conf of list; track conf.id || conf.title) {
+        @if (matchesSearch(conf)) {
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card conference-card h-100 overflow-hidden shadow-sm">
+
+              <!-- Photo de la conférence avec badge dynamique -->
+              @if (conf.picture) {
+                <div class="card-img-wrapper position-relative overflow-hidden">
+                  <img [src]="conf.picture" [alt]="conf.title" class="card-img-top conf-img" />
+                  <span
+                    class="badge status-badge position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill shadow-sm"
+                    [ngClass]="{
+                      'bg-success': getAvailablePlaces(conf) >= 10,
+                      'bg-warning text-dark': getAvailablePlaces(conf) < 10 && getAvailablePlaces(conf) > 0,
+                      'bg-danger': getAvailablePlaces(conf) === 0
+                    }">
+                    @if (getAvailablePlaces(conf) === 0) {
+                      <i class="fa-solid fa-ban me-1"></i> Complet
+                    } @else {
+                      <i class="fa-solid fa-ticket me-1"></i> {{ getAvailablePlaces(conf) }} places
+                    }
+                  </span>
+                </div>
+              }
+
+              <!-- Contenu de la carte -->
+              <div class="card-body d-flex flex-column justify-content-between p-4">
+                <div>
+                  <!-- Titre en majuscules (Pipe uppercase) -->
+                  <h4 class="card-conf-title mb-3">
+                    {{ conf.title | uppercase }}
+                  </h4>
+
+                  <!-- Date formatée (Pipe date) -->
+                  <div class="info-row d-flex align-items-center mb-2">
+                    <i class="fa-regular fa-calendar text-primary me-2 icon-info"></i>
+                    <span class="info-label me-1">Date :</span>
+                    <span class="info-value">{{ conf.date | date:'dd/MM/yyyy' }}</span>
+                  </div>
+
+                  <!-- Lieu -->
+                  <div class="info-row d-flex align-items-center mb-2">
+                    <i class="fa-solid fa-location-dot text-danger me-2 icon-info"></i>
+                    <span class="info-label me-1">Lieu :</span>
+                    <span class="info-value">{{ conf.place || conf.address }}</span>
+                  </div>
+
+                  <!-- Places restantes -->
+                  <div class="info-row d-flex align-items-center mb-4">
+                    <i class="fa-solid fa-users text-info me-2 icon-info"></i>
+                    <span class="info-label me-1">Places restantes :</span>
+                    <span class="info-value fw-bold" [ngClass]="{
+                      'text-success': getAvailablePlaces(conf) >= 10,
+                      'text-warning': getAvailablePlaces(conf) < 10 && getAvailablePlaces(conf) > 0,
+                      'text-danger': getAvailablePlaces(conf) === 0
+                    }">
+                      {{ getAvailablePlaces(conf) }}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Bouton S'inscrire (couleur dynamique : vert / orange / rouge) -->
+                <div>
+                  <button
+                    type="button"
+                    class="btn btn-inscrire w-100 py-2"
+                    [ngClass]="getButtonClass(conf)"
+                    [disabled]="getAvailablePlaces(conf) === 0"
+                    (click)="participate(conf)">
+                    @if (getAvailablePlaces(conf) === 0) {
+                      Complet
+                    } @else {
+                      S'inscrire
+                    }
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+  </div>
+
+</div>
