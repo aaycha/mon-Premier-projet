@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule, DatePipe, UpperCasePipe } from '@angular/common';
+import { Router } from '@angular/router';
 import { Conference } from '../../models/conference';
+import { ConferenceService } from '../../services/conference-service';
 
 @Component({
   selector: 'app-home',
@@ -31,90 +33,21 @@ export class Home implements OnInit {
   list: Conference[] = [];
   titlesearch: string = '';
 
-  constructor() {}
+  constructor(
+    private conferenceService: ConferenceService,
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
-    // Liste statique des conférences selon le Prosit 1
-    this.list = [
-      {
-        id: 1,
-        title: 'Angular 21 Conference',
-        description: 'Découverte approfondie des fonctionnalités avancées d’Angular 21',
-        date: '2027-11-15',
-        place: 'Tunis',
-        maxParticipants: 30,
-        nbParticipants: 5,
-        nbrMax: 30,
-        nbrReservation: 5,
-        address: 'Tunis',
-        picture: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80',
-      },
-      {
-        id: 2,
-        title: 'Signals Workshop',
-        description: 'Atelier pratique sur la réactivité moderne avec les Signals',
-        date: '2027-11-30',
-        place: 'Ariana',
-        maxParticipants: 20,
-        nbParticipants: 14,
-        nbrMax: 20,
-        nbrReservation: 14,
-        address: 'Ariana',
-        picture: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&auto=format&fit=crop&q=80',
-      },
-      {
-        id: 3,
-        title: 'Web Conference',
-        description: 'Panorama des standards et architectures web modernes',
-        date: '2027-11-20',
-        place: 'Sousse',
-        maxParticipants: 15,
-        nbParticipants: 15,
-        nbrMax: 15,
-        nbrReservation: 15,
-        address: 'Sousse',
-        picture: 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&auto=format&fit=crop&q=80',
-      },
-      {
-        id: 4,
-        title: 'AI & Data Science Summit',
-        description: 'Applications concrètes de l’intelligence artificielle générative et du Machine Learning',
-        date: '2027-12-05',
-        place: 'Sfax',
-        maxParticipants: 40,
-        nbParticipants: 15,
-        nbrMax: 40,
-        nbrReservation: 15,
-        address: 'Sfax',
-        picture: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&auto=format&fit=crop&q=80',
-      },
-      {
-        id: 5,
-        title: 'Cybersecurity Forum',
-        description: 'Enjeux de sécurité offensive, cloud security et protection des données',
-        date: '2027-12-18',
-        place: 'Monastir',
-        maxParticipants: 25,
-        nbParticipants: 21,
-        nbrMax: 25,
-        nbrReservation: 21,
-        address: 'Monastir',
-        picture: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&auto=format&fit=crop&q=80',
-      },
-      {
-        id: 6,
-        title: 'DevOps & Cloud Days',
-        description: 'Automatisation CI/CD, Kubernetes et architectures micro-services',
-        date: '2028-01-12',
-        place: 'Nabeul',
-        maxParticipants: 18,
-        nbParticipants: 18,
-        nbrMax: 18,
-        nbrReservation: 18,
-        address: 'Nabeul',
-        picture: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop&q=80',
-      },
-    ];
+    // Récupération de la liste des conférences depuis le service
+    this.list = this.conferenceService.getConferences();
+  }
+
+  // Navigation vers la page de détails
+  goToDetail(id?: number): void {
+    if (id !== undefined) {
+      this.router.navigate(['/conference', id]);
+    }
   }
 
   // Basculer l'affichage des notifications

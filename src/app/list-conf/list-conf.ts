@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, DatePipe, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { Conference } from '../models/conference';
+import { ConferenceService } from '../services/conference-service';
 
 @Component({
   selector: 'app-list-conf',
@@ -13,74 +15,36 @@ export class ListConf implements OnInit {
   list: Conference[] = [];
   titlesearch: string = '';
 
+  constructor(
+    private conferenceService: ConferenceService,
+    private router: Router
+  ) {}
+
   ngOnInit(): void {
-    this.list = [
-      {
-        id: 1,
-        title: 'Angular 21 Conference',
-        date: '2027-11-15',
-        place: 'Tunis',
-        maxParticipants: 30,
-        nbParticipants: 5,
-        picture: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&auto=format&fit=crop&q=80',
-      },
-      {
-        id: 2,
-        title: 'Signals Workshop',
-        date: '2027-11-30',
-        place: 'Ariana',
-        maxParticipants: 20,
-        nbParticipants: 14,
-        picture: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&auto=format&fit=crop&q=80',
-      },
-      {
-        id: 3,
-        title: 'Web Conference',
-        date: '2027-11-20',
-        place: 'Sousse',
-        maxParticipants: 15,
-        nbParticipants: 15,
-        picture: 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&auto=format&fit=crop&q=80',
-      },
-      {
-        id: 4,
-        title: 'AI & Data Science Summit',
-        date: '2027-12-05',
-        place: 'Sfax',
-        maxParticipants: 40,
-        nbParticipants: 15,
-        picture: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&auto=format&fit=crop&q=80',
-      },
-      {
-        id: 5,
-        title: 'Cybersecurity Forum',
-        date: '2027-12-18',
-        place: 'Monastir',
-        maxParticipants: 25,
-        nbParticipants: 21,
-        picture: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&auto=format&fit=crop&q=80',
-      },
-      {
-        id: 6,
-        title: 'DevOps & Cloud Days',
-        date: '2028-01-12',
-        place: 'Nabeul',
-        maxParticipants: 18,
-        nbParticipants: 18,
-        picture: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop&q=80',
-      },
-    ];
+    this.list = this.conferenceService.getConferences();
+  }
+
+  // Navigation vers la page de détails
+  goToDetail(id?: number): void {
+    if (id !== undefined) {
+      this.router.navigate(['/conference', id]);
+    }
   }
 
   getAvailablePlaces(conf: Conference): number {
-    const max = conf.maxParticipants ?? 0;
-    const current = conf.nbParticipants ?? 0;
+    const max = conf.maxParticipants ?? conf.nbrMax ?? 0;
+    const current = conf.nbParticipants ?? conf.nbrReservation ?? 0;
     return Math.max(0, max - current);
   }
 
   participate(conf: Conference): void {
-    if (this.getAvailablePlaces(conf) > 0 && conf.nbParticipants !== undefined) {
-      conf.nbParticipants++;
+    if (this.getAvailablePlaces(conf) > 0) {
+      if (conf.nbParticipants !== undefined) {
+        conf.nbParticipants++;
+      }
+      if (conf.nbrReservation !== undefined) {
+        conf.nbrReservation++;
+      }
     }
   }
 
@@ -97,6 +61,6 @@ export class ListConf implements OnInit {
   }
 
   get filteredCount(): number {
-    return this.list.filter(c => this.matchesSearch(c)).length;
+    return this.list.filter((c) => this.matchesSearch(c)).length;
   }
 }

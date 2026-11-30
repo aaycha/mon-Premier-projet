@@ -1,0 +1,135 @@
+/* ==================== PAGE DÉTAIL CONFÉRENCE ==================== */
+
+.detail-card {
+  border-radius: 20px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+/* Image et conteneur */
+.detail-img-wrapper {
+  min-height: 380px;
+  background-color: #f1f5f9;
+}
+
+.detail-img {
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.detail-card:hover .detail-img {
+  transform: scale(1.02);
+}
+
+.status-pill {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  backdrop-filter: blur(6px);
+}
+
+/* Titre */
+.detail-title {
+  color: #0f2d4a;
+  font-weight: 800;
+  font-size: 1.85rem;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+}
+
+.detail-description {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* Cartes d'informations */
+.info-card {
+  border: 1px solid #e9edf2;
+  transition: all 0.2s ease;
+}
+
+.info-card:hover {
+  background-color: #f8fafc !important;
+  border-color: #cbd5e1;
+}
+
+.icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.info-small {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-bold {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* Bouton Retour */
+.btn-back-nav {
+  background-color: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  padding: 0.5rem 1.2rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-back-nav:hover {
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border-color: #94a3b8;
+  transform: translateX(-3px);
+}
+
+/* Bouton S'inscrire */
+.btn-inscrire-detail {
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  border: none;
+  color: #ffffff !important;
+  transition: all 0.25s ease;
+}
+
+.btn-inscrire-green {
+  background-color: #16a34a !important;
+}
+
+.btn-inscrire-green:hover:not(:disabled) {
+  background-color: #15803d !important;
+  box-shadow: 0 4px 14px rgba(22, 163, 74, 0.35);
+}
+
+.btn-inscrire-orange {
+  background-color: #d97706 !important;
+}
+
+.btn-inscrire-orange:hover:not(:disabled) {
+  background-color: #b45309 !important;
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+}
+
+.btn-inscrire-red {
+  background-color: #dc2626 !important;
+}
+
+.btn-inscrire-red:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}

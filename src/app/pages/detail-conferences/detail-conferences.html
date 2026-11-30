@@ -1,0 +1,196 @@
+<div class="container my-5">
+
+  <!-- Bouton Retour -->
+  <div class="mb-4">
+    <a routerLink="/list-conf" class="btn btn-back-nav d-inline-flex align-items-center">
+      <i class="fa-solid fa-arrow-left me-2"></i> Retour aux conférences
+    </a>
+  </div>
+
+  <!-- Si la conférence existe -->
+  @if (conference) {
+    <div class="card detail-card shadow-sm border-0 overflow-hidden">
+      <div class="row g-0">
+
+        <!-- Colonne gauche : Photo et Badges -->
+        <div class="col-lg-5 position-relative detail-img-wrapper">
+          <img
+            [src]="conference.picture"
+            [alt]="conference.title"
+            class="detail-img w-100 h-100"
+          />
+          <!-- Badge flottant sur l'image -->
+          <span
+            class="badge status-pill position-absolute top-0 start-0 m-3 px-3 py-2 rounded-pill shadow-sm"
+            [ngClass]="{
+              'bg-success': getAvailablePlaces() >= 10,
+              'bg-warning text-dark': getAvailablePlaces() < 10 && getAvailablePlaces() > 0,
+              'bg-danger': getAvailablePlaces() === 0
+            }">
+            @if (getAvailablePlaces() === 0) {
+              <i class="fa-solid fa-ban me-1"></i> Complet
+            } @else {
+              <i class="fa-solid fa-ticket me-1"></i> {{ getAvailablePlaces() }} places restantes
+            }
+          </span>
+        </div>
+
+        <!-- Colonne droite : Détails complets -->
+        <div class="col-lg-7 p-4 p-md-5 d-flex flex-column justify-content-between">
+          <div>
+
+            <!-- Catégorie / ID -->
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge bg-light text-primary border px-2 py-1">
+                <i class="fa-solid fa-hashtag me-1"></i>ID : {{ conference.id }}
+              </span>
+              <span class="badge bg-light text-secondary border px-2 py-1">
+                Événement Professionnel
+              </span>
+            </div>
+
+            <!-- Titre en majuscules (Pipe uppercase) -->
+            <h2 class="detail-title mb-3">
+              {{ conference.title | uppercase }}
+            </h2>
+
+            <!-- Description -->
+            <p class="detail-description text-muted mb-4">
+              {{ conference.description }}
+            </p>
+
+            <hr class="my-4 text-muted opacity-25" />
+
+            <!-- Grille des caractéristiques -->
+            <div class="row g-3 mb-4">
+
+              <!-- Date -->
+              <div class="col-sm-6">
+                <div class="info-card p-3 rounded-3 bg-light d-flex align-items-center">
+                  <div class="icon-circle icon-date me-3">
+                    <i class="fa-regular fa-calendar-days text-primary fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="info-small text-muted">Date</div>
+                    <div class="info-bold">{{ conference.date | date:'dd/MM/yyyy' }}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Lieu -->
+              <div class="col-sm-6">
+                <div class="info-card p-3 rounded-3 bg-light d-flex align-items-center">
+                  <div class="icon-circle icon-place me-3">
+                    <i class="fa-solid fa-location-dot text-danger fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="info-small text-muted">Lieu & Ville</div>
+                    <div class="info-bold">{{ conference.place }}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Adresse exacte -->
+              <div class="col-12">
+                <div class="info-card p-3 rounded-3 bg-light d-flex align-items-center">
+                  <div class="icon-circle icon-address me-3">
+                    <i class="fa-solid fa-map-location-dot text-success fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="info-small text-muted">Adresse</div>
+                    <div class="info-bold">{{ conference.address || conference.place }}</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Capacité et Réservations -->
+              <div class="col-sm-6">
+                <div class="info-card p-3 rounded-3 bg-light d-flex align-items-center">
+                  <div class="icon-circle icon-capacity me-3">
+                    <i class="fa-solid fa-users text-info fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="info-small text-muted">Capacité totale</div>
+                    <div class="info-bold">{{ conference.maxParticipants || conference.nbrMax }} participants</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-6">
+                <div class="info-card p-3 rounded-3 bg-light d-flex align-items-center">
+                  <div class="icon-circle icon-reserved me-3">
+                    <i class="fa-solid fa-user-check text-warning fs-5"></i>
+                  </div>
+                  <div>
+                    <div class="info-small text-muted">Inscrits</div>
+                    <div class="info-bold">{{ conference.nbParticipants || conference.nbrReservation }} participants</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Barre de progression du remplissage -->
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="small fw-semibold text-muted">Taux d'occupation</span>
+                <span class="small fw-bold text-dark">{{ getOccupancyRate() }}%</span>
+              </div>
+              <div class="progress" style="height: 10px;">
+                <div
+                  class="progress-bar"
+                  role="progressbar"
+                  [style.width.%]="getOccupancyRate()"
+                  [ngClass]="{
+                    'bg-success': getAvailablePlaces() >= 10,
+                    'bg-warning': getAvailablePlaces() < 10 && getAvailablePlaces() > 0,
+                    'bg-danger': getAvailablePlaces() === 0
+                  }"
+                  [attr.aria-valuenow]="getOccupancyRate()"
+                  aria-valuemin="0"
+                  aria-valuemax="100">
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Zone d'action (Bouton S'inscrire) -->
+          <div class="pt-3 border-top d-flex flex-column flex-sm-row gap-3 align-items-center">
+            <button
+              type="button"
+              class="btn btn-inscrire-detail flex-grow-1 w-100 py-3"
+              [ngClass]="getButtonClass()"
+              [disabled]="getAvailablePlaces() === 0"
+              (click)="participate()">
+              @if (getAvailablePlaces() === 0) {
+                <i class="fa-solid fa-ban me-2"></i> Conférence complète
+              } @else {
+                <i class="fa-solid fa-user-plus me-2"></i> S'inscrire maintenant (+1)
+              }
+            </button>
+            <a routerLink="/list-conf" class="btn btn-outline-secondary py-3 px-4 w-100 w-sm-auto">
+              Toutes les conférences
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Si l'identifiant n'existe pas -->
+  @else {
+    <div class="alert alert-warning text-center p-5 rounded-4 shadow-sm">
+      <i class="fa-solid fa-triangle-exclamation text-warning fs-1 mb-3"></i>
+      <h3 class="fw-bold text-dark">Conférence introuvable</h3>
+      <p class="text-muted mb-4">
+        Aucune conférence ne correspond à l'identifiant <strong>"{{ idParam }}"</strong>.
+      </p>
+      <a routerLink="/list-conf" class="btn btn-primary px-4 py-2">
+        <i class="fa-solid fa-arrow-left me-2"></i> Retour à la liste des conférences
+      </a>
+    </div>
+  }
+
+</div>

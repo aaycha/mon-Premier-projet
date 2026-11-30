@@ -156,6 +156,7 @@
   border-radius: 16px;
   border: 1px solid #e3e8ef;
   background: #ffffff;
+  cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.3s ease;
 }
 

@@ -45,6 +45,7 @@
 .conference-card {
   border-radius: 16px;
   border: 1px solid #e3e8ef;
+  cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 

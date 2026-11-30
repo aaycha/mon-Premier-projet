@@ -153,7 +153,11 @@
       @for (conf of list; track conf.id || conf.title) {
         @if (matchesSearch(conf)) {
           <div class="col-12 col-md-6 col-lg-4">
-            <div class="card conference-card h-100 overflow-hidden shadow-sm">
+            <!-- Carte cliquable vers la page de détails -->
+            <div
+              class="card conference-card h-100 overflow-hidden shadow-sm"
+              (click)="goToDetail(conf.id)"
+              title="Cliquez pour afficher les détails">
 
               <!-- Photo de la conférence avec badge dynamique -->
               @if (conf.picture) {
@@ -211,14 +215,14 @@
                   </div>
                 </div>
 
-                <!-- Bouton S'inscrire (couleur dynamique : vert / orange / rouge) -->
+                <!-- Bouton S'inscrire (avec stopPropagation pour ne pas déclencher le clic de la carte) -->
                 <div>
                   <button
                     type="button"
                     class="btn btn-inscrire w-100 py-2"
                     [ngClass]="getButtonClass(conf)"
                     [disabled]="getAvailablePlaces(conf) === 0"
-                    (click)="participate(conf)">
+                    (click)="$event.stopPropagation(); participate(conf)">
                     @if (getAvailablePlaces(conf) === 0) {
                       Complet
                     } @else {
