@@ -1,0 +1,120 @@
+<div class="container my-5">
+  <div class="conference-wrapper p-4 p-md-5">
+
+    <!-- En-tête -->
+    <div class="d-flex align-items-center mb-4">
+      <div class="icon-calendar-wrapper me-3 shadow-sm">
+        <i class="fa-solid fa-calendar-days text-primary fs-3"></i>
+      </div>
+      <div>
+        <h2 class="title-main mb-1">Liste des conférences à venir</h2>
+        <p class="subtitle text-muted mb-0">Cliquez sur une conférence pour afficher ses détails.</p>
+      </div>
+    </div>
+
+    <!-- Champ de recherche -->
+    <div class="mb-4">
+      <div class="input-group search-group shadow-sm">
+        <span class="input-group-text bg-white border-end-0">
+          <i class="fa-solid fa-magnifying-glass text-muted"></i>
+        </span>
+        <input
+          type="text"
+          name="search"
+          class="form-control search-input border-start-0"
+          placeholder="Taper le titre de la conférence"
+          [(ngModel)]="titlesearch"
+        />
+      </div>
+    </div>
+
+    <!-- Message liste vide -->
+    @if (list.length === 0) {
+      <div class="alert alert-warning text-center my-4 py-4 rounded-4 shadow-sm">
+        <i class="fa-solid fa-triangle-exclamation me-2 fs-5"></i>
+        Aucune conférence n'est enregistrée pour le moment.
+      </div>
+    }
+
+    <!-- Message aucun résultat -->
+    @else if (filteredCount === 0) {
+      <div class="alert alert-info text-center my-4 py-4 rounded-4 shadow-sm">
+        <i class="fa-solid fa-circle-info me-2 fs-5"></i>
+        Aucune conférence ne correspond à "<strong>{{ titlesearch }}</strong>".
+      </div>
+    }
+
+    <!-- Grille des conférences -->
+    <div class="row g-4">
+      @for (conf of list; track conf.id) {
+        @if (matchesSearch(conf)) {
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card conference-card h-100 overflow-hidden shadow-sm">
+
+              <!-- Photo + badge -->
+              @if (conf.picture) {
+                <div class="card-img-wrapper position-relative overflow-hidden">
+                  <img [src]="conf.picture" [alt]="conf.title" class="card-img-top conf-img" />
+                  <span
+                    class="badge status-badge position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill shadow-sm"
+                    [ngClass]="{
+                      'bg-success': getAvailablePlaces(conf) >= 10,
+                      'bg-warning text-dark': getAvailablePlaces(conf) < 10 && getAvailablePlaces(conf) > 0,
+                      'bg-danger': getAvailablePlaces(conf) === 0
+                    }">
+                    @if (getAvailablePlaces(conf) === 0) {
+                      <i class="fa-solid fa-ban me-1"></i> Complet
+                    } @else {
+                      <i class="fa-solid fa-ticket me-1"></i> {{ getAvailablePlaces(conf) }} places
+                    }
+                  </span>
+                </div>
+              }
+
+              <!-- Corps de la carte -->
+              <div class="card-body d-flex flex-column justify-content-between p-4">
+                <div>
+                  <h4 class="card-conf-title mb-3">{{ conf.title | uppercase }}</h4>
+
+                  <div class="info-row d-flex align-items-center mb-2">
+                    <i class="fa-regular fa-calendar text-primary me-2 icon-info"></i>
+                    <span class="info-label me-1">Date :</span>
+                    <span class="info-value">{{ conf.date | date:'dd/MM/yyyy' }}</span>
+                  </div>
+
+                  <div class="info-row d-flex align-items-center mb-2">
+                    <i class="fa-solid fa-location-dot text-danger me-2 icon-info"></i>
+                    <span class="info-label me-1">Lieu :</span>
+                    <span class="info-value">{{ conf.place }}</span>
+                  </div>
+
+                  <div class="info-row d-flex align-items-center mb-4">
+                    <i class="fa-solid fa-users text-info me-2 icon-info"></i>
+                    <span class="info-label me-1">Places restantes :</span>
+                    <span class="info-value fw-bold" [ngClass]="{
+                      'text-success': getAvailablePlaces(conf) >= 10,
+                      'text-warning': getAvailablePlaces(conf) < 10 && getAvailablePlaces(conf) > 0,
+                      'text-danger': getAvailablePlaces(conf) === 0
+                    }">{{ getAvailablePlaces(conf) }}</span>
+                  </div>
+                </div>
+
+                <!-- Bouton S'inscrire -->
+                <button
+                  type="button"
+                  class="btn btn-inscrire w-100 py-2"
+                  [ngClass]="getButtonClass(conf)"
+                  [disabled]="getAvailablePlaces(conf) === 0"
+                  (click)="participate(conf)">
+                  @if (getAvailablePlaces(conf) === 0) { Complet } @else { S'inscrire }
+                </button>
+              </div>
+
+            </div>
+          </div>
+        }
+      }
+    </div>
+
+  </div>
+</div>

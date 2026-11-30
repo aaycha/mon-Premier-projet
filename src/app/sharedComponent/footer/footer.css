@@ -1,14 +1,57 @@
-.footer {
-  color: rgba(255, 255, 255, 0.7);
+/* ==================== FOOTER NUDE & CLAIR ==================== */
+.footer-nude {
+  background: linear-gradient(180deg, #fbf8f4 0%, #f3ece3 100%) !important;
+  color: #6d5e52;
+  border-top: 1px solid #e7ded4;
 }
 
+/* Titres */
+.nude-heading {
+  color: #3b2f26 !important;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.nude-phone {
+  color: #3b2f26 !important;
+}
+
+.nude-muted {
+  color: #7d6e61 !important;
+  font-size: 0.95rem;
+}
+
+.nude-icon-accent {
+  color: #a38570;
+}
+
+/* Formulaire d'abonnement */
+.nude-input-group {
+  border: 1px solid #decbbd;
+  box-shadow: 0 2px 10px rgba(120, 95, 75, 0.08);
+}
+
+.btn-nude-subscribe {
+  background-color: #8c7361 !important;
+  color: #ffffff !important;
+  border: none;
+  padding: 0.45rem 1.25rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-nude-subscribe:hover {
+  background-color: #725c4c !important;
+}
+
+/* Réseaux sociaux */
 .footer .footer-socila-icon a {
   width: 36px;
   height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #f84e77;
+  background: #c2ada0;
   color: #ffffff;
   border-radius: 50%;
   margin-right: 8px;
@@ -18,10 +61,11 @@
 }
 
 .footer .footer-socila-icon a:hover {
-  background: #1baaa0;
+  background: #8c7361;
   transform: translateY(-2px);
 }
 
+/* Liens des colonnes */
 .footer .footer-links {
   margin: 0;
   padding: 0;
@@ -34,8 +78,9 @@
 .footer .footer-links li a {
   position: relative;
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.65);
+  color: #6d5e52;
   transition: color 0.3s ease;
+  font-size: 0.95rem;
 }
 
 .footer .footer-links li a:after {
@@ -44,14 +89,14 @@
   width: 0;
   left: auto;
   right: 0;
-  bottom: 0;
+  bottom: -2px;
   height: 1px;
   transition: ease all 0.35s;
-  background: #f84e77;
+  background: #8c7361;
 }
 
 .footer .footer-links li a:hover {
-  color: #ffffff;
+  color: #2b221b;
 }
 
 .footer .footer-links li a:hover:after {
@@ -61,46 +106,41 @@
 }
 
 .footer .footer-top {
-  padding-top: 2.5rem;
-  padding-bottom: 2rem;
-}
-
-.footer .footer-top h5,
-.footer .footer-top .h5 {
-  position: relative;
-  font-size: 1.1rem;
-  text-transform: uppercase;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+  padding-top: 3rem;
+  padding-bottom: 2.5rem;
 }
 
 .footer .footer-border-top {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid #e2d5c8;
 }
 
 .footer .footer-border-bottom {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e2d5c8;
 }
 
-.bg-dark-gradient {
-  background: linear-gradient(180deg, #18191a 0%, #0d0e0f 100%) !important;
-}
-
-.white-link a {
-  color: rgba(255, 255, 255, 0.65);
+/* Articles */
+.nude-article-link {
+  color: #3b2f26 !important;
   text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
 }
 
-.white-link a:hover {
-  color: #ffffff;
+.nude-article-link:hover {
+  color: #8c7361 !important;
 }
 
 .avatar-lg img {
-  width: 60px;
-  height: 60px;
+  width: 65px;
+  height: 65px;
   object-fit: cover;
 }
 
-.text-white-65 {
-  color: rgba(255, 255, 255, 0.65);
+/* Bas de page copyright */
+.footer-bottom {
+  background-color: #ebe3d9;
+}
+
+.nude-copyright {
+  color: #7d6e61;
 }

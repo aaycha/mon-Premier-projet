@@ -1,0 +1,36 @@
+<div class="not-found-page d-flex align-items-center justify-content-center min-vh-100">
+  <div class="text-center px-3">
+
+    <!-- Illustration 404 -->
+    <div class="error-code-wrapper mb-4">
+      <span class="error-digit">4</span>
+      <span class="error-icon-wrapper">
+        <i class="fa-solid fa-circle-xmark error-icon"></i>
+      </span>
+      <span class="error-digit">4</span>
+    </div>
+
+    <!-- Message principal -->
+    <h1 class="not-found-title mb-3">Page introuvable</h1>
+    <p class="not-found-subtitle mb-5">
+      Oups ! La page que vous cherchez n'existe pas ou a été déplacée.
+    </p>
+
+    <!-- Bouton de retour -->
+    <a routerLink="/home" class="btn btn-back-home me-3">
+      <i class="fa-solid fa-house me-2"></i>Retour à l'accueil
+    </a>
+    <a routerLink="/list-conf" class="btn btn-conferences">
+      <i class="fa-solid fa-calendar-days me-2"></i>Voir les conférences
+    </a>
+
+    <!-- Illustration décorative -->
+    <div class="mt-5">
+      <p class="text-muted small">
+        <i class="fa-solid fa-compass-drafting me-1"></i>
+        Code erreur HTTP : <strong>404</strong>
+      </p>
+    </div>
+
+  </div>
+</div>

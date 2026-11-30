@@ -1,0 +1,117 @@
+/* ==================== PAGE NOT FOUND ==================== */
+
+.not-found-page {
+  background: linear-gradient(135deg, #f0f4ff 0%, #e8f0fe 50%, #f5f7ff 100%);
+}
+
+/* Chiffres 404 */
+.error-code-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.error-digit {
+  font-size: 8rem;
+  font-weight: 900;
+  color: #1557a4;
+  line-height: 1;
+  text-shadow: 4px 4px 0px rgba(21, 87, 164, 0.15);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Icône centrale entre les deux 4 */
+.error-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-icon {
+  font-size: 7rem;
+  color: #ef4444;
+  filter: drop-shadow(0 4px 8px rgba(239, 68, 68, 0.3));
+  animation: pulse-icon 2s ease-in-out infinite;
+}
+
+@keyframes pulse-icon {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.08); opacity: 0.85; }
+}
+
+/* Textes */
+.not-found-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0d3b66;
+  letter-spacing: -0.5px;
+}
+
+.not-found-subtitle {
+  font-size: 1.1rem;
+  color: #6b7280;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+/* Bouton Retour accueil */
+.btn-back-home {
+  display: inline-flex;
+  align-items: center;
+  background-color: #1557a4;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.65rem 1.6rem;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 2px solid #1557a4;
+  transition: all 0.25s ease;
+}
+
+.btn-back-home:hover {
+  background-color: #0d3f82;
+  border-color: #0d3f82;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(21, 87, 164, 0.3);
+}
+
+/* Bouton Conférences */
+.btn-conferences {
+  display: inline-flex;
+  align-items: center;
+  background-color: transparent;
+  color: #1557a4;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.65rem 1.6rem;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 2px solid #1557a4;
+  transition: all 0.25s ease;
+}
+
+.btn-conferences:hover {
+  background-color: #1557a4;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(21, 87, 164, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .error-digit { font-size: 5rem; }
+  .error-icon  { font-size: 4.5rem; }
+  .not-found-title { font-size: 1.6rem; }
+  .btn-back-home,
+  .btn-conferences {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 0.75rem;
+  }
+}

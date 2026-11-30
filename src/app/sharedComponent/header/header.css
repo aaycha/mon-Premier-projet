@@ -1,45 +1,65 @@
-/* Bannière bleue */
-.header-container {
-  background: linear-gradient(135deg, #124b8f 0%, #1c64b7 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+/* ==================== NAVBAR NUDE & CLAIR ==================== */
+.navbar-nude {
+  background-color: #faf7f2 !important; /* Beige nude clair */
+  border-bottom: 1px solid #e8dfd5;
+  box-shadow: 0 4px 18px rgba(140, 115, 95, 0.06);
+  backdrop-filter: blur(8px);
 }
 
-.app-title {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  letter-spacing: 0.5px;
+/* Liste des onglets dans un conteneur pilule doux */
+.nav-nude-list {
+  background-color: #f0eae1;
+  padding: 0.35rem 0.5rem;
+  border-radius: 50px;
+  border: 1px solid #e2d6c7;
 }
 
-.subtitle {
-  color: #e0ecfb;
+/* Liens nude de base */
+.nude-link {
+  color: #6d5e52 !important; /* Taupe / Nude moyen */
   font-size: 0.95rem;
-}
-
-/* Navigation pills */
-.nav-pill-active {
-  background-color: #0d6efd !important;
-  color: #ffffff !important;
-  border-radius: 8px;
-  padding: 0.45rem 1.25rem;
   font-weight: 500;
+  padding: 0.5rem 1.2rem !important;
+  border-radius: 50px;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 
-.nav-pill-soft {
-  background-color: #e8f0fe !important;
-  color: #0d6efd !important;
-  border-radius: 8px;
-  padding: 0.45rem 1.25rem;
-  font-weight: 500;
+.nude-link:hover {
+  color: #2b221b !important;
+  background-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-1px);
 }
 
-.nav-link-custom {
-  color: #212529 !important;
-  font-weight: 500;
-  padding: 0.45rem 1rem;
-  border-radius: 8px;
-  transition: all 0.2s ease;
+/* Onglet actif */
+.nude-link-active {
+  background-color: #ffffff !important;
+  color: #2c221a !important;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgba(120, 95, 75, 0.12);
+  border: 1px solid #ded3c5;
 }
 
-.nav-link-custom:hover {
-  background-color: #f1f5f9;
-  color: #0d6efd !important;
+/* Icône menu mobile */
+.nude-toggler-icon {
+  color: #6d5e52;
+  font-size: 1.3rem;
+}
+
+/* Responsive pour petits écrans */
+@media (max-width: 991px) {
+  .nav-nude-list {
+    background-color: transparent;
+    border: none;
+    padding: 0.5rem 0;
+    width: 100%;
+  }
+
+  .nude-link {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 0.25rem;
+  }
 }
